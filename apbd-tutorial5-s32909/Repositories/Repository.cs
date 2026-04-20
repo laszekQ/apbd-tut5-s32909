@@ -2,15 +2,15 @@ using apbd_tutorial5_s32909.Models;
 
 namespace apbd_tutorial5_s32909.Repositories;
 
-public static class RoomsRepository
+public static class Repository
 {
     public static List<Room> Rooms { get; set; } = new List<Room>()
     {
-        new Room { Id = 1, Name = "Room 1", BuildingCode = "100", Floor = 1, Capacity = 4, HasProjector = true, IsActive =  true },
-        new Room { Id = 2, Name = "Room 2", BuildingCode = "101", Floor = 2, Capacity = 1, HasProjector = true, IsActive =  true },
-        new Room { Id = 3, Name = "Room 3", BuildingCode = "101", Floor = 3, Capacity = 2, HasProjector = false, IsActive =  true },
-        new Room { Id = 4, Name = "Room 4", BuildingCode = "102", Floor = 5, Capacity = 2, HasProjector = true, IsActive =  false },
-        new Room { Id = 5, Name = "Room 5", BuildingCode = "103", Floor = 6, Capacity = 3, HasProjector = true, IsActive =  true },
+        new Room { Id = 1, Name = "Room 1", BuildingCode = 100, Floor = 1, Capacity = 4, HasProjector = true, IsActive =  true },
+        new Room { Id = 2, Name = "Room 2", BuildingCode = 101, Floor = 2, Capacity = 1, HasProjector = true, IsActive =  true },
+        new Room { Id = 3, Name = "Room 3", BuildingCode = 101, Floor = 3, Capacity = 2, HasProjector = false, IsActive =  true },
+        new Room { Id = 4, Name = "Room 4", BuildingCode = 102, Floor = 5, Capacity = 2, HasProjector = true, IsActive =  false },
+        new Room { Id = 5, Name = "Room 5", BuildingCode = 103, Floor = 6, Capacity = 3, HasProjector = true, IsActive =  true },
     };
 
     public static List<Reservation> Reservations { get; set; } = new List<Reservation>()
