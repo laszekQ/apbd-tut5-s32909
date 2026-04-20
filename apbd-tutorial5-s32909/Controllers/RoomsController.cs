@@ -21,11 +21,20 @@ public class RoomsController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult GetRooms()
+    public IActionResult GetRooms([FromQuery] int? minCapacity, [FromQuery] bool? hasProjector, [FromQuery] bool? activeOnly)
     {
-        string output = string.Join("\n",Repository.Rooms.Select(r => 
-            $"{r.Id}\t{r.Name}\t{r.BuildingCode}\t{r.Floor}\t{r.Capacity}\t{r.HasProjector}\t{r.IsActive}").ToList());
-        return Ok(output);
+        var query = Repository.Rooms.AsQueryable();
+
+        if (minCapacity.HasValue)
+            query = query.Where(r => r.Capacity >= minCapacity.Value);
+
+        if (hasProjector.HasValue)
+            query = query.Where(r => r.HasProjector == hasProjector.Value);
+
+        if (activeOnly.HasValue && activeOnly.Value)
+            query = query.Where(r => r.IsActive);
+
+        return Ok(query.ToList());
     }
 
     [HttpGet]
