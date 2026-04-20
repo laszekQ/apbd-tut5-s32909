@@ -47,4 +47,44 @@ public class RoomsController : ControllerBase
             $"{r.Id}\t{r.Name}\t{r.BuildingCode}\t{r.Floor}\t{r.Capacity}\t{r.HasProjector}\t{r.IsActive}").ToList());
         return Ok(output);
     }
+
+    [HttpPost]
+    public IActionResult CreateRoom([FromBody] Room room)
+    {
+        room.Id = Repository.Rooms.Any() ? Repository.Rooms.Max(r => r.Id) + 1 : 1;
+        Repository.Rooms.Add(room);
+        return CreatedAtAction(nameof(GetRoom), new { id = room.Id }, room);
+    }
+    
+    [HttpPut("{id}")]
+    public IActionResult UpdateRoom(int id, [FromBody] Room updatedRoom)
+    {
+        var existingRoom = Repository.Rooms.FirstOrDefault(r => r.Id == id);
+        if (existingRoom == null)
+            return NotFound();
+
+        existingRoom.Name = updatedRoom.Name;
+        existingRoom.BuildingCode = updatedRoom.BuildingCode;
+        existingRoom.Floor = updatedRoom.Floor;
+        existingRoom.Capacity = updatedRoom.Capacity;
+        existingRoom.HasProjector = updatedRoom.HasProjector;
+        existingRoom.IsActive = updatedRoom.IsActive;
+
+        return Ok(existingRoom);
+    }
+
+    [HttpDelete("{id}")]
+    public IActionResult DeleteRoom(int id)
+    {
+        var room = Repository.Rooms.FirstOrDefault(r => r.Id == id);
+        if (room == null)
+            return NotFound();
+
+        bool hasReservations = Repository.Reservations.Any(r => r.RoomId == id);
+        if (hasReservations)
+            return Conflict();
+
+        Repository.Rooms.Remove(room);
+        return NoContent();
+    }
 }
